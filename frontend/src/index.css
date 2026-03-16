@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+body {
+  background-color: #030014; /* A much deeper, true space black */
+  color: #ffffff;
+  font-family: 'Inter', sans-serif; /* Tighter, cleaner font */
+  overflow-x: hidden;
+}
