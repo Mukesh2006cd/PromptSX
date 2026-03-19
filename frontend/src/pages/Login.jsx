@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import gsap from 'gsap';
+import { gsap } from 'gsap';
 import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
-  const cardRef = useRef(null);
+  const formRef = useRef(null);
+  const imageRef = useRef(null);
   const { login } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -12,7 +13,9 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    gsap.fromTo(cardRef.current, { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.5)' });
+    const tl = gsap.timeline();
+    tl.fromTo(imageRef.current, { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: 'power3.out' })
+      .fromTo(formRef.current, { x: 50, opacity: 0 }, { x: 0, opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.5');
   }, []);
 
   const handleSubmit = async (e) => {
@@ -30,42 +33,69 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4">
-      <div ref={cardRef} className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full max-w-md shadow-2xl">
-        <h2 className="text-2xl font-bold text-white mb-6 text-center">Welcome Back</h2>
-        {error && <p className="text-red-400 text-sm text-center mb-4">{error}</p>}
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          <div>
-            <label className="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Email</label>
-            <input
-              type="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none"
-              required
-            />
+    <div className="min-h-screen bg-[#030014] flex items-center justify-center p-4">
+      <div className="flex flex-col md:flex-row w-full max-w-5xl overflow-hidden min-h-[600px] rounded-[40px] border border-white/[0.05] shadow-2xl">
+
+        {/* Left Side: Branding */}
+        <div ref={imageRef} className="w-full md:w-1/2 bg-[#0a0a1a] flex flex-col justify-center items-center p-12 relative">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[300px] bg-gradient-to-br from-violet-600/20 via-fuchsia-600/10 to-cyan-600/20 blur-[80px] rounded-full pointer-events-none"></div>
+          <div className="flex items-center gap-3 mb-8 z-10">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500"></div>
+            <span className="text-2xl font-bold text-white">PromptSX</span>
           </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Password</label>
-            <input
-              type="password"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:border-indigo-500 outline-none"
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-medium py-3 rounded-lg transition-colors mt-2"
-          >
-            {loading ? 'Logging in...' : 'Log In'}
-          </button>
-        </form>
-        <p className="text-sm text-slate-400 text-center mt-6">
-          Don't have an account? <Link to="/signup" className="text-indigo-400 hover:text-indigo-300">Sign up</Link>
-        </p>
+          <img src="https://illustrations.popsy.co/white/surfers.svg" alt="Illustration" className="w-4/5 h-auto z-10 opacity-80" />
+          <p className="text-zinc-500 text-sm text-center mt-8 z-10">The premium marketplace for AI prompt engineers.</p>
+        </div>
+
+        {/* Right Side: Form */}
+        <div ref={formRef} className="w-full md:w-1/2 bg-[#0d0d1f] p-12 md:p-20 flex flex-col justify-center rounded-l-[40px] md:rounded-l-[60px] border-l border-white/[0.05]">
+          <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
+          <p className="text-zinc-500 text-sm mb-8">Log in to your PromptSX account</p>
+
+          {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
+
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Email</label>
+              <input
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="Enter your email"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white focus:border-violet-500 focus:ring-1 focus:ring-violet-500 outline-none transition-all"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">Password</label>
+              <input
+                type="password"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                placeholder="Enter your password"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white focus:border-violet-500 focus:ring-1 focus:ring-violet-500 outline-none transition-all"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)]"
+            >
+              {loading ? 'Logging in...' : 'Log In'}
+            </button>
+          </form>
+
+          <p className="text-sm text-zinc-500 text-center mt-8">
+            Don't have an account?{' '}
+            <Link to="/signup" className="text-violet-400 hover:text-violet-300 font-medium">Sign up</Link>
+          </p>
+          <Link to="/" className="flex items-center justify-center gap-1 text-sm text-zinc-600 hover:text-zinc-400 transition-colors mt-3">
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+            Go to Home
+          </Link>
+        </div>
+
       </div>
     </div>
   );
