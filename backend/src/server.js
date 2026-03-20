@@ -9,8 +9,10 @@ import promptRoutes from './routes/promptRoutes.js';
 import commentRoutes from './routes/commentRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 
-// Load environment variables
-dotenv.config();
+// Load environment variables (local dev only)
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config();
+}
 
 const app = express();
 
