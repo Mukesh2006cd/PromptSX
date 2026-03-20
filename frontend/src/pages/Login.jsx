@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import RobotModel from '../components/RobotModel';
 import { Link, useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { useAuth } from '../context/AuthContext';
@@ -43,7 +44,9 @@ const Login = () => {
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500"></div>
             <span className="text-2xl font-bold text-white">PromptSX</span>
           </div>
-          <img src="https://illustrations.popsy.co/white/surfers.svg" alt="Illustration" className="w-4/5 h-auto z-10 opacity-80" />
+          <div className="w-full h-[400px] z-10">
+            <RobotModel />
+          </div>
           <p className="text-zinc-500 text-sm text-center mt-8 z-10">The premium marketplace for AI prompt engineers.</p>
         </div>
 

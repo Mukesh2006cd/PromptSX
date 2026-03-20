@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 
 const MainLayout = ({ children }) => {
   const { pathname } = useLocation();
-  const hideNav = pathname === '/login' || pathname === '/signup';
+  const hideNav = pathname === '/login' || pathname === '/signup' || pathname === '/explore';
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30">
