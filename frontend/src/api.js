@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'https://promptsx-915m.onrender.com/api',
+  baseURL: 'https://promptsx-1-a8sk.onrender.com/api',
 });
 
 API.interceptors.request.use((config) => {
